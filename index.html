@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typography Scale — Hierarki Visual UI</title>
+    <meta
+      name="description"
+      content="Generate tipografi scale di berbagai ukuran."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/lucide@latest" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --dim: #64748b;
+        --line: #e2e8f0;
+        --brand: #0ea5e9;
+        --font: "Karla", sans-serif;
+        --disp: "Crimson Pro", serif;
+        --mono: "IBM Plex Mono", monospace;
+      }
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        padding: 24px 32px;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .badge {
+        font-family: var(--mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        color: var(--brand);
+        background: #e0f2fe;
+        border: 1px solid #7dd3fc;
+        padding: 2px 8px;
+        border-radius: 12px;
+      }
+      .brand h1 {
+        font-family: var(--disp);
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      .controls {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .ctrl-grp {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .ctrl-lbl {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--dim);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      select,
+      input[type="number"] {
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: var(--font);
+        font-size: 14px;
+        background: var(--card);
+        outline: none;
+      }
+      select:focus,
+      input:focus {
+        border-color: var(--brand);
+      }
+
+      .main {
+        flex: 1;
+        max-width: 1440px;
+        margin: 0 auto;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 32px;
+        padding: clamp(24px, 5vw, 64px);
+      }
+      @media (max-width: 1024px) {
+        .main {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .preview-col {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .scale-item {
+        display: flex;
+        gap: 24px;
+        align-items: baseline;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--line);
+      }
+      .scale-item:last-child {
+        border-bottom: none;
+      }
+      .s-meta {
+        width: 80px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .s-tag {
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--brand);
+      }
+      .s-px {
+        font-size: 12px;
+        color: var(--dim);
+      }
+
+      .s-text {
+        outline: none;
+        line-height: 1.2;
+        color: var(--text);
+        transition: opacity 0.2s;
+      }
+      .s-text:focus {
+        opacity: 0.8;
+        background: #e0f2fe;
+      }
+
+      /* Setup custom rendering target based on hierarchy */
+      .t-h1 {
+        font-family: var(--disp);
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+      .t-h2 {
+        font-family: var(--disp);
+        font-weight: 600;
+        letter-spacing: -0.5px;
+      }
+      .t-h3 {
+        font-family: var(--font);
+        font-weight: 700;
+      }
+      .t-h4 {
+        font-family: var(--font);
+        font-weight: 600;
+      }
+      .t-h5 {
+        font-family: var(--font);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .t-p {
+        font-family: var(--font);
+        font-weight: 400;
+        line-height: 1.6;
+        color: #334155;
+        max-width: 700px;
+      }
+      .t-small {
+        font-family: var(--font);
+        font-weight: 400;
+        color: #64748b;
+      }
+
+      .css-col {
+        background: #0f172a;
+        border-radius: 16px;
+        padding: 32px;
+        color: #f8fafc;
+        height: fit-content;
+        position: sticky;
+        top: 100px;
+      }
+      .css-col .ctrl-lbl {
+        color: #94a3b8;
+        margin-bottom: 16px;
+        border-bottom: 1px solid #334155;
+        padding-bottom: 12px;
+      }
+      .css-block {
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.6;
+        color: #e2e8f0;
+        word-break: break-all;
+      }
+      .css-block .prop {
+        color: #38bdf8;
+      }
+      .css-block .val {
+        color: #fdba74;
+      }
+      .css-block .rem {
+        color: #94a3b8;
+        font-size: 11px;
+      }
+      .b-copy {
+        width: 100%;
+        background: var(--brand);
+        color: #fff;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-family: var(--font);
+        font-size: 14px;
+        font-weight: 600;
+        margin-top: 24px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .b-copy:hover {
+        background: #0369a1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="badge">#111 Desain</div>
+        <h1>Typography Scale</h1>
+      </div>
+      <div class="controls">
+        <div class="ctrl-grp">
+          <label class="ctrl-lbl">Base Font (px)</label>
+          <input
+            type="number"
+            id="baseIn"
+            value="16"
+            min="12"
+            max="24"
+            oninput="upd()"
+          />
+        </div>
+        <div class="ctrl-grp">
+          <label class="ctrl-lbl">Scale Ratio</label>
+          <select id="ratioIn" onchange="upd()">
+            <option value="1.125">Major Second (1.125)</option>
+            <option value="1.200">Minor Third (1.200)</option>
+            <option value="1.250" selected>Major Third (1.250)</option>
+            <option value="1.333">Perfect Fourth (1.333)</option>
+            <option value="1.414">Augmented Fourth (1.414)</option>
+            <option value="1.500">Perfect Fifth (1.500)</option>
+            <option value="1.618">Golden Ratio (1.618)</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <div class="main">
+      <div class="preview-col" id="previewArea">
+        <!-- Generated by JS -->
+      </div>
+
+      <div class="css-col">
+        <div class="ctrl-lbl">CSS Variables</div>
+        <div class="css-block" id="cssOut"></div>
+        <button class="b-copy" onclick="copyCSS()">Copy CSS</button>
+      </div>
+    </div>
+
+    <script>
+      const base = document.getElementById("baseIn");
+      const ratio = document.getElementById("ratioIn");
+      const prv = document.getElementById("previewArea");
+      const cssOut = document.getElementById("cssOut");
+
+      const levels = [
+        {
+          tag: "H1",
+          cls: "t-h1",
+          steps: 4,
+          text: "Aesthetics are a fundamental part of user experience.",
+        },
+        {
+          tag: "H2",
+          cls: "t-h2",
+          steps: 3,
+          text: "Design is not just what it looks like, it's how it works.",
+        },
+        {
+          tag: "H3",
+          cls: "t-h3",
+          steps: 2,
+          text: "Clean typography creates clear hierarchies.",
+        },
+        {
+          tag: "H4",
+          cls: "t-h4",
+          steps: 1,
+          text: "The details are not the details. They make the design.",
+        },
+        { tag: "H5", cls: "t-h5", steps: 0, text: "Consistent scales" },
+        {
+          tag: "P",
+          cls: "t-p",
+          steps: 0,
+          text: "Typography is the voice of your design. Body text forms the foundation of all readability, allowing users to consume information effortlessly without fatigue.",
+        },
+        {
+          tag: "SM",
+          cls: "t-small",
+          steps: -1,
+          text: "Supporting meta text and captions.",
+        },
+      ];
+
+      function upd() {
+        const b = parseFloat(base.value);
+        const r = parseFloat(ratio.value);
+
+        let pHTML = "";
+        let cHTML = ":root {\n";
+
+        levels.forEach((lv) => {
+          // Calculate size
+          let pxVal = b * Math.pow(r, lv.steps);
+          // Keep it readable - round to 2 decimals for px, 3 for rem
+          pxVal = Math.round(pxVal * 10) / 10;
+          const remVal = (pxVal / 16).toFixed(3).replace(/\.?0+$/, ""); // assuming standard 16px html font size for rem reference
+
+          const tagBase = lv.tag.toLowerCase();
+
+          pHTML += `
+      <div class="scale-item">
+        <div class="s-meta">
+          <span class="s-tag">${lv.tag}</span>
+          <span class="s-px">${pxVal}px</span>
+        </div>
+        <div class="s-text ${lv.cls}" contenteditable="true" spellcheck="false" style="font-size: ${pxVal}px">
+          ${lv.text}
+        </div>
+      </div>
+    `;
+
+          let varName = `--text-${tagBase}`;
+          if (lv.tag === "P") varName = `--text-base`;
+
+          cHTML += `  <span class="prop">${varName}</span>: <span class="val">${remVal}rem</span>; <span class="rem">/* ${pxVal}px */</span>\n`;
+        });
+
+        cHTML += "}";
+
+        prv.innerHTML = pHTML;
+        cssOut.innerHTML = cHTML;
+      }
+
+      function copyCSS() {
+        const txt = document.getElementById("cssOut").innerText;
+        navigator.clipboard.writeText(txt);
+        alert("Tipografi disalin ke clipboard!");
+      }
+
+      upd();
+    </script>
+  </body>
+</html>
